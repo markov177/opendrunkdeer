@@ -123,20 +123,20 @@ type KeyboardWidget struct {
 	travel             map[int]string
 	idleTravel         string
 	onSelectionChanged func()
-	remapMode     string
-	remappedKeys  map[int]bool
-	remapNames    map[int]string
+	remapMode          string
+	remappedKeys       map[int]bool
+	remapNames         map[int]string
 }
 
 func NewKeyboardWidget(model string) *KeyboardWidget {
 	k := &KeyboardWidget{
-		layout:         GetLayoutDef(model),
-		model:          model,
-		selected:       make(map[int]bool),
-		hoveredKey:     -1,
-		fontFaces:      initFontFaces(),
+		layout:          GetLayoutDef(model),
+		model:           model,
+		selected:        make(map[int]bool),
+		hoveredKey:      -1,
+		fontFaces:       initFontFaces(),
 		defaultKeyColor: color.RGBA{0x2d, 0x2d, 0x2d, 0xff},
-		customColors:   make(map[int]color.Color),
+		customColors:    make(map[int]color.Color),
 	}
 	k.ExtendBaseWidget(k)
 	return k
